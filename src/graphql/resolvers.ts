@@ -1,8 +1,10 @@
+import { Prisma, SpaceType } from '@prisma/client'
 import prisma from '../lib/prisma'
 
 function formatDates(obj: any): any {
   if (!obj || typeof obj !== 'object') return obj
   if (obj instanceof Date) return obj.toISOString()
+  if (Prisma.Decimal.isDecimal(obj)) return obj.toNumber()
   if (Array.isArray(obj)) return obj.map(formatDates)
   const result: any = {}
   for (const [key, value] of Object.entries(obj)) {
@@ -12,7 +14,7 @@ function formatDates(obj: any): any {
 }
 
 export const rootValue = {
-  spaces: async ({ type, minCapacity }: { type?: string; minCapacity?: number }) => {
+  spaces: async ({ type, minCapacity }: { type?: SpaceType; minCapacity?: number }) => {
     return formatDates(
       await prisma.space.findMany({
         where: {

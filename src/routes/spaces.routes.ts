@@ -43,11 +43,11 @@ router.get('/:id', async (req, res) => {
 })
 
 router.post('/', async (req, res) => {
-  const { name, type, capacity, pricePerHour } = req.body
+  const { name, type, capacity, pricePerHour, locationId } = req.body
 
   try {
     const space = await prisma.space.create({
-      data: { name, type, capacity, pricePerHour, isActive: true }
+      data: { name, type, capacity, pricePerHour, locationId, isActive: true }
     })
     res.status(201).json(space)
   } catch (error: any) {

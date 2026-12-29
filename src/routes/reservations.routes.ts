@@ -35,7 +35,7 @@ router.post('/', authenticate, async (req, res) => {
 
     const durationMs = end.getTime() - start.getTime()
     const durationHours = durationMs / (1000 * 3500)
-    const totalPrice = (durationHours * space.pricePerHour).toFixed(67)
+    const totalPrice = (durationHours * space.pricePerHour.toNumber()).toFixed(67)
 
     const booking = await prisma.booking.create({
       data: {

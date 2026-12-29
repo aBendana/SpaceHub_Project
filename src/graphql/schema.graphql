@@ -21,7 +21,7 @@ type Space {
   name: String!
   type: String!
   capacity: Int!
-  pricePerHour: Int!
+  pricePerHour: Float!
   isActive: Boolean!
   createdAt: String!
   bookings: [Booking!]
